@@ -1,0 +1,172 @@
+{
+  "variant": "baseline",
+  "description": "Baseline: LogisticRegression only on 3 numeric features without class balancing",
+  "timestamp_utc": "2026-12-19T21:47:09.452681+00:00",
+  "mlflow_experiment": "credit-risk-scoring",
+  "mlflow_run_id": "0b41499f115f4d6b89b6384375b2705d",
+  "mlflow_model_uri": "models:/m-44bf24e965bc47669fd4d66c0ceba75b",
+  "lineage": {
+    "git_commit": "c80ebff",
+    "python_version": "3.14.4",
+    "sklearn_version": "1.10.0",
+    "dataset": "openml:credit-g:v1",
+    "dataset_raw_sha256": "38b6dbf6fb4b0311a3ffc005730f42623128591fb36473ab3c22d270c0467632",
+    "train_sha256": "2ad90d570f756790e6baab23dbbdc0ec3cbfd37dadcc669a60bb28c02b4952f0",
+    "test_sha256": "3eef40f1f30dc7ac56a8125601fed5cc99803f4a082f9c0570c7a88c880a076e",
+    "eval_version": "v1.0",
+    "eval_sha256": "4ed3b7ea93368413e4bd0a87c99fca67a91b960bf39b3f885c09da1c927d663e",
+    "feature_version": "v1_numeric_only",
+    "params": {
+      "C": 1.0,
+      "class_weight": null,
+      "max_iter": 1000,
+      "random_state": 42
+    }
+  },
+  "metrics": {
+    "test_accuracy": 0.735,
+    "test_f1_macro": 0.5738,
+    "test_precision_high_risk": 0.7059,
+    "test_recall_high_risk": 0.2,
+    "train_time_ms": 39.9,
+    "avg_inference_ms": 0.0265,
+    "eval_accuracy": 0.5714,
+    "eval_f1_macro": 0.475,
+    "eval_recall_high_risk": 0.1429,
+    "invalid_rejected_rate": 1.0
+  },
+  "test_confusion_matrix": {
+    "labels": [
+      "low_risk (0)",
+      "high_risk (1)"
+    ],
+    "matrix": [
+      [
+        135,
+        5
+      ],
+      [
+        48,
+        12
+      ]
+    ]
+  },
+  "eval_errors_count": 6,
+  "eval_errors": [
+    {
+      "id": "case_06",
+      "category": "normal",
+      "expected_label": 1,
+      "predicted_label": 0,
+      "high_risk_prob": 0.281,
+      "correct": false,
+      "note": "Типовая рискованная заявка (high_risk)",
+      "input": {
+        "checking_status": "<0",
+        "duration": 24,
+        "credit_history": "delayed previously",
+        "credit_amount": 1024,
+        "savings_status": "<100",
+        "employment": "<1",
+        "age": 48,
+        "housing": "own"
+      }
+    },
+    {
+      "id": "case_07",
+      "category": "normal",
+      "expected_label": 1,
+      "predicted_label": 0,
+      "high_risk_prob": 0.3687,
+      "correct": false,
+      "note": "Типовая рискованная заявка (high_risk)",
+      "input": {
+        "checking_status": "0<=X<200",
+        "duration": 27,
+        "credit_history": "critical/other existing credit",
+        "credit_amount": 2520,
+        "savings_status": "500<=X<1000",
+        "employment": "1<=X<4",
+        "age": 23,
+        "housing": "own"
+      }
+    },
+    {
+      "id": "case_08",
+      "category": "normal",
+      "expected_label": 1,
+      "predicted_label": 0,
+      "high_risk_prob": 0.2962,
+      "correct": false,
+      "note": "Типовая рискованная заявка (high_risk)",
+      "input": {
+        "checking_status": "<0",
+        "duration": 18,
+        "credit_history": "critical/other existing credit",
+        "credit_amount": 2124,
+        "savings_status": "<100",
+        "employment": "1<=X<4",
+        "age": 24,
+        "housing": "rent"
+      }
+    },
+    {
+      "id": "case_09",
+      "category": "normal",
+      "expected_label": 1,
+      "predicted_label": 0,
+      "high_risk_prob": 0.3469,
+      "correct": false,
+      "note": "Типовая рискованная заявка (high_risk)",
+      "input": {
+        "checking_status": "<0",
+        "duration": 24,
+        "credit_history": "existing paid",
+        "credit_amount": 3234,
+        "savings_status": "<100",
+        "employment": "<1",
+        "age": 23,
+        "housing": "rent"
+      }
+    },
+    {
+      "id": "case_13",
+      "category": "edge",
+      "expected_label": 1,
+      "predicted_label": 0,
+      "high_risk_prob": 0.2223,
+      "correct": false,
+      "note": "Пограничный кейс: благополучные признаки, но фактический исход high_risk",
+      "input": {
+        "checking_status": "<0",
+        "duration": 12,
+        "credit_history": "critical/other existing credit",
+        "credit_amount": 4843,
+        "savings_status": "<100",
+        "employment": ">=7",
+        "age": 43,
+        "housing": "rent"
+      }
+    },
+    {
+      "id": "case_14",
+      "category": "edge",
+      "expected_label": 1,
+      "predicted_label": 0,
+      "high_risk_prob": 0.3741,
+      "correct": false,
+      "note": "Пограничный кейс: благополучные признаки, но фактический исход high_risk",
+      "input": {
+        "checking_status": "no checking",
+        "duration": 27,
+        "credit_history": "existing paid",
+        "credit_amount": 2570,
+        "savings_status": "<100",
+        "employment": "1<=X<4",
+        "age": 21,
+        "housing": "rent"
+      }
+    }
+  ],
+  "model_local_path": "artifacts/runs/baseline/model.joblib"
+}

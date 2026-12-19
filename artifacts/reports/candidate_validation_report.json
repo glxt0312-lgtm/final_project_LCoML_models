@@ -1,0 +1,32 @@
+{
+  "variant": "candidate",
+  "status": "PASS",
+  "mlflow_run_id": "2b0560538a4f4eb28e866017582ec179",
+  "mlflow_model_uri": "models:/m-4c4114c658714f68aece76b81239fe29",
+  "checks": [
+    {
+      "metric": "test_f1_macro",
+      "actual": 0.6997,
+      "threshold": 0.65,
+      "passed": true
+    },
+    {
+      "metric": "test_recall_high_risk",
+      "actual": 0.7667,
+      "threshold": 0.55,
+      "passed": true
+    },
+    {
+      "metric": "eval_f1_macro",
+      "actual": 0.7143,
+      "threshold": 0.7,
+      "passed": true
+    },
+    {
+      "metric": "invalid_rejected_rate",
+      "actual": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    }
+  ]
+}
