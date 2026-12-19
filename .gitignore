@@ -1,0 +1,25 @@
+# Python & venv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local config
+.env
+
+# MLflow local storage
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Airflow local logs
+logs/
+
+# Local DVC remote storage
+.dvc_remote/
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
