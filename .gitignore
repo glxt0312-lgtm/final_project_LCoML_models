@@ -23,3 +23,10 @@ logs/
 .vscode/
 .DS_Store
 Thumbs.db
+# Generated splits & intermediate runs
+data/processed/
+artifacts/runs/
+
+# Generated splits & intermediate runs
+data/processed/
+artifacts/runs/
