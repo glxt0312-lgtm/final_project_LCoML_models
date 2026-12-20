@@ -1,8 +1,8 @@
 {
   "variant": "baseline",
   "status": "FAIL",
-  "mlflow_run_id": "0b41499f115f4d6b89b6384375b2705d",
-  "mlflow_model_uri": "models:/m-44bf24e965bc47669fd4d66c0ceba75b",
+  "mlflow_run_id": "6c41eefda8be4fb8b0c8e145f4a4a0b9",
+  "mlflow_model_uri": "models:/m-6169eb3add094e4fa298c464ba7af5d0",
   "checks": [
     {
       "metric": "test_f1_macro",

@@ -1,0 +1,11 @@
+.venv
+.git
+.dvc_remote
+mlruns
+mlartifacts
+mlflow.db
+logs
+__pycache__
+*.pyc
+.pytest_cache
+artifacts/runs
