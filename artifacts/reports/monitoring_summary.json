@@ -1,0 +1,32 @@
+{
+  "model_version": "v1.0.0",
+  "total_logged_requests": 14,
+  "predict_requests_total": 12,
+  "predict_success_count": 6,
+  "predict_client_error_count": 6,
+  "predict_client_error_rate": 0.5,
+  "status_code_breakdown": {
+    "200": 6,
+    "400": 1,
+    "413": 1,
+    "422": 4
+  },
+  "risk_label_distribution": {
+    "low_risk": 5,
+    "high_risk": 1
+  },
+  "high_risk_share": 0.1667,
+  "latency_ms_all_predict": {
+    "min": 0.016,
+    "avg": 8.126,
+    "p95": 10.275,
+    "max": 46.28
+  },
+  "latency_ms_successful_predict": {
+    "min": 9.368,
+    "avg": 15.813,
+    "p95": 46.28,
+    "max": 46.28
+  },
+  "sample_logs_file": "artifacts/reports/sample_service_logs.jsonl"
+}
