@@ -8,29 +8,32 @@
 - **Выбранный путь:** **Путь В - компактная локальная ML-модель** ('scikit-learn', 'LogisticRegression' + 'ColumnTransformer'). Не требует GPU, платных API и облачных серверов; выполняется целиком локально и бесплатно.
 
 ## Архитектура
-'''text
+
+```text
 OpenML (credit-g v1) / DVC (.dvc)
         │
-        *
-[1. prepare]    -> data/processed/{train,test}.csv + data_manifest.json (SHA-256)
+        ▼
+[1. prepare]   -> data/processed/{train,test}.csv + data_manifest.json (SHA-256)
         │
-        *
-[2. evaluate]   -> обучение (baseline / candidate), оценка на test + eval/eval_cases.jsonl (v1.0),
-        │          логирование в MLflow (параметры, метрики, артефакты, модель, sample_request_log)
-        *
-[3. validate]   -> Quality Gate (пороги F1-macro, Recall high_risk, invalid_rejected_rate)
-        │          FAIL -> блокировка выпуска (exit code 1)
-        │          PASS ↓
-[4. publish]    -> MLflow Model Registry (alias: champion) + artifacts/published/{releases/<ver>,active}/
+        ▼
+[2. evaluate]  -> обучение (baseline / candidate), оценка на test + eval/eval_cases.jsonl (v1.0),
+        │         логирование в MLflow (параметры, метрики, артефакты, модель, sample_request_log)
+        ▼
+[3. validate]  -> Quality Gate (пороги F1-macro, Recall high_risk, invalid_rejected_rate)
+        │         ├── FAIL -> блокировка выпуска (exit code 1)
+        │         └── PASS
+        ▼
+[4. publish]   -> MLflow Model Registry (alias: champion) + artifacts/published/{releases/<ver>,active}/
         │
-        *
+        ▼
 FastAPI + Docker (/health, /version, /predict) -> JSON-логи (request_id, latency, version)
         │
-        *
-[rollback]      -> переключение active + MLflow alias champion + Docker tag на предыдущую версию
+        ▼
+[rollback]     -> переключение active + MLflow alias champion + Docker tag на предыдущую версию
+```
 
 
-## Требования к компьютеру
+## Технические требования
 1. ОС: Linux / macOS / Windows 11 с WSL2 (Ubuntu).
 2. Python: 3.12+ (проект тестировался на Python 3.12 в Docker/CI и Python 3.14 в локальном WSL2).
 3. Ресурсы: CPU-only, от 4 ГБ ОЗУ (для одновременной работы Docker Desktop + Airflow рекомендуется 8 ГБ; компоненты допускается проверять последовательно).
@@ -54,7 +57,7 @@ cp .env.example .env
 Подготовка данных (train/test split 80/20, seed=42, исключение чувствительных атрибутов)
 python -m pipeline.prepare
 
-(Опционально) если подключён настроенный DVC remote:
+(Опционально) если подключен настроенный DVC remote:
 dvc pull
 
 ## Запуск пайплайна, eval и MLflow
@@ -92,8 +95,8 @@ docker compose -f docker-compose.airflow.yml up -d --build
 docker exec credit-risk-airflow cat /opt/airflow/standalone_admin_password.txt
 
 В Airflow UI включите DAG credit_risk_ml_lifecycle и запустите Trigger DAG w/ config:
-1. variant=baseline, release_version=v0.1.0 — шаг validate падает (failed), publish блокируется (upstream_failed).
-2. variant=candidate, release_version=v1.0.0 — все 4 шага завершаются успешно (success), повторный запуск идемпотентен.
+1. variant=baseline, release_version=v0.1.0 - шаг validate падает (failed), publish блокируется (upstream_failed).
+2. variant=candidate, release_version=v1.0.0 - все 4 шага завершаются успешно (success), повторный запуск идемпотентен.
 
 ## Остановка контейнера Airflow:
 docker compose -f docker-compose.airflow.yml down
@@ -152,7 +155,7 @@ python -m pipeline.monitor_summary
 каждый запрос логируется в формате JSON (stdout и LOG_FILE) с полями timestamp_utc, request_id, method, path, status_code, model_version, payload_bytes, latency_ms и (для /predict) risk_label, high_risk_probability, inference_ms. Входные сырые поля заявки в логи не пишутся.
 
 ## Типичные сбои и решения
- - ImportError: DLL load failed ... Политика управления приложениями (Windows 11): Smart App Control блокирует нативные .pyd библиотеки scikit-learn. Решение — запускать проект в WSL2 (Ubuntu) или отключить Smart App Control.
+ - ImportError: DLL load failed ... Политика управления приложениями (Windows 11): Smart App Control блокирует нативные .pyd библиотеки scikit-learn. Решение - запускать проект в WSL2 (Ubuntu) или отключить Smart App Control.
 
  - Медленная загрузка openml.org в WSL2: fetch_openml автоматически повторяет попытку (обычно завершается за 1–3 минуты), после чего data/raw/german_credit.csv кэшируется локально и повторно не скачивается.
 
