@@ -1,0 +1,18 @@
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+    container_name: credit-risk-airflow
+    user: "${AIRFLOW_UID:-1000}:0"
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: "/opt/project/dags"
+      ML_PYTHON: "/opt/ml_venv/bin/python"
+      MLFLOW_TRACKING_URI: "sqlite:////opt/airflow/mlflow.db"
+      SCIKIT_LEARN_DATA: "/tmp/sklearn_data"
+    volumes:
+      - .:/opt/project
+    command: standalone
