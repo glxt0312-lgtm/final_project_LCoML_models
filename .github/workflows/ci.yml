@@ -24,7 +24,7 @@ jobs:
           pip install fastapi pydantic pydantic-settings pandas joblib pytest httpx
 
       - name: Run automated tests (API, security, eval integrity, quality gate)
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Run Quality Gate on candidate report (must PASS)
         run: python -m pipeline.validate --report artifacts/reports/candidate_eval_report.json --no-mlflow
